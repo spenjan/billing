@@ -19,8 +19,8 @@ Used by: [Listen](https://github.com/spenjan/listen) ($0.99/month).
 
    extension BillingConfig {
        static let myApp = BillingConfig(
-           subscriptionGroupID: "21234567",                 // App Store Connect › Subscriptions
            productIDs: ["com.example.myapp.monthly"],
+           subscriptionGroupID: "21234567",                 // App Store Connect › Subscriptions
            termsURL: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!,
            privacyURL: URL(string: "https://example.com/privacy")!)
    }

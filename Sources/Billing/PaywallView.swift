@@ -19,7 +19,7 @@ public struct PaywallView<Header: View>: View {
 
     public var body: some View {
         let billing = billing
-        return SubscriptionStoreView(groupID: billing.config.subscriptionGroupID) {
+        return SubscriptionStoreView(productIDs: Array(billing.config.productIDs)) {
             header
         }
         .storeButton(.visible, for: .restorePurchases, .policies)
@@ -28,8 +28,19 @@ public struct PaywallView<Header: View>: View {
         .onInAppPurchaseCompletion { _, result in
             if case .success(let purchase) = result { await billing.handle(purchase) }
         }
-        .subscriptionStatusTask(for: billing.config.subscriptionGroupID) { _ in
-            await billing.refresh()
+        .modifier(WatchGroup(billing: billing))
+    }
+}
+
+private struct WatchGroup: ViewModifier {
+    let billing: Billing
+
+    func body(content: Content) -> some View {
+        if let group = billing.config.subscriptionGroupID {
+            let billing = billing
+            content.subscriptionStatusTask(for: group) { _ in await billing.refresh() }
+        } else {
+            content
         }
     }
 }

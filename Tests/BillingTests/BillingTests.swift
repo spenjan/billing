@@ -4,7 +4,7 @@ import Foundation
 
 @MainActor
 struct BillingTests {
-    let config = BillingConfig(subscriptionGroupID: "1", productIDs: ["test.monthly"],
+    let config = BillingConfig(productIDs: ["test.monthly"],
                                termsURL: URL(string: "https://example.com/terms")!,
                                privacyURL: URL(string: "https://example.com/privacy")!)
 

@@ -4,14 +4,15 @@ import Foundation
 ///
 ///     extension BillingConfig {
 ///         static let myApp = BillingConfig(
-///             subscriptionGroupID: "21234567",
 ///             productIDs: ["com.example.myapp.monthly"],
+///             subscriptionGroupID: "21234567",
 ///             termsURL: URL(string: "https://example.com/terms")!,
 ///             privacyURL: URL(string: "https://example.com/privacy")!)
 ///     }
 public struct BillingConfig: Sendable {
-    /// The subscription group's ID from App Store Connect (a number, as a string).
-    public var subscriptionGroupID: String
+    /// The subscription group's ID from App Store Connect (a number, as a string). Optional: with it,
+    /// the paywall also notices changes made outside the app (Restore, Family Sharing) right away.
+    public var subscriptionGroupID: String?
     /// Product IDs in that group that unlock the app. Any active one counts.
     public var productIDs: Set<String>
     /// Shown on the paywall, as Apple requires for auto-renewing subscriptions.
@@ -22,8 +23,8 @@ public struct BillingConfig: Sendable {
     /// Only applies to App Store downloads; TestFlight and Xcode builds always see the paywall.
     public var freeForOriginalBuildsUpTo: Int?
 
-    public init(subscriptionGroupID: String,
-                productIDs: Set<String>,
+    public init(productIDs: Set<String>,
+                subscriptionGroupID: String? = nil,
                 termsURL: URL,
                 privacyURL: URL,
                 freeForOriginalBuildsUpTo: Int? = nil) {
