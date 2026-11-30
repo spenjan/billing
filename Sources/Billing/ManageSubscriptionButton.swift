@@ -1,6 +1,7 @@
 import StoreKit
 import SwiftUI
 
+#if os(iOS) || os(visionOS)
 /// "Manage Subscription" for a settings screen: opens Apple's sheet to change or cancel.
 public struct ManageSubscriptionButton: View {
     @State private var showing = false
@@ -13,6 +14,7 @@ public struct ManageSubscriptionButton: View {
             .manageSubscriptionsSheet(isPresented: $showing)
     }
 }
+#endif
 
 public extension Billing.Access {
     /// A one-line description for a settings screen, e.g. "Renews Dec 29, 2026".
