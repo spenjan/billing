@@ -22,7 +22,7 @@ public struct PaywallView<Header: View>: View {
         return SubscriptionStoreView(productIDs: Array(billing.config.productIDs)) {
             header
         }
-        .storeButton(.visible, for: .restorePurchases, .policies)
+        .storeButton(.visible, for: .restorePurchases, .redeemCode, .policies)
         .subscriptionStorePolicyDestination(url: billing.config.termsURL, for: .termsOfService)
         .subscriptionStorePolicyDestination(url: billing.config.privacyURL, for: .privacyPolicy)
         .onInAppPurchaseCompletion { _, result in
