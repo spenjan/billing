@@ -30,3 +30,11 @@ public extension Billing.Access {
         }
     }
 }
+
+public extension Billing {
+    /// The App Store name of the plan the person is on ("Listen annual"), once products have loaded.
+    var planName: String? {
+        guard case .subscribed(let id, _, _) = access else { return nil }
+        return products.first { $0.id == id }?.displayName
+    }
+}

@@ -13,7 +13,7 @@ public final class Billing {
     public enum Access: Equatable, Sendable {
         /// Still checking (the first moments after launch).
         case unknown
-        /// Has an active subscription (including a free trial, a billing retry grace period, or Family Sharing).
+        /// Has an active subscription (including a free trial, a billing grace period, or Family Sharing).
         case subscribed(productID: String, renews: Bool, expires: Date?)
         /// Gets the app free under `BillingConfig.freeForOriginalBuildsUpTo`.
         case complimentary
@@ -106,7 +106,9 @@ public final class Billing {
             guard case .verified(let t) = entitlement,
                   config.productIDs.contains(t.productID),
                   t.revocationDate == nil else { continue }
-            if let expires = t.expirationDate, expires < .now { continue }
+            // No check of `expirationDate` against the clock: `currentEntitlements` only lists what
+            // Apple still entitles, and in a billing grace period (card failed, Apple is retrying)
+            // the date is already in the past while access must continue.
             let renews = await willRenew(t)
             best = .subscribed(productID: t.productID, renews: renews, expires: t.expirationDate)
             if renews { break }
